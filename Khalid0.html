@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خالد ديجيتال | تصميم مواقع وصفحات هبوط احترافية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #050810;
+      --bg-surface: #0c111d;
+      --bg-elevated: #131b2e;
+      --border: #1d2842;
+      --border-strong: #2c3c63;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-text: #031910;
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f3f6fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #ebf0f8;
+      --border: #dce4f2;
+      --border-strong: #c2cfe6;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-text: #ffffff;
+      --primary-soft: rgba(5, 150, 105, 0.1);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 26px 26px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 16px 96px;
+      flex: 1;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 200;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-elevated);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+    }
+
+    .nav-item.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* شريط التنقل السفلي للموبايل والتابلت */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      bottom: 12px;
+      left: 10px;
+      right: 10px;
+      z-index: 250;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 6px 4px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.55);
+      justify-content: space-around;
+      gap: 2px;
+    }
+
+    .mobile-dock .nav-item {
+      flex: 1;
+      padding: 8px 4px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    @media (max-width: 840px) {
+      .desktop-nav { display: none; }
+      .mobile-dock { display: flex; }
+    }
+
+    /* نظام الصفحات */
+    .page-view {
+      display: none;
+      animation: pageEnter 0.3s ease forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* أزرار عامة */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 13px;
+      font-weight: 800;
+      font-size: 14.5px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ================= الصفحة ١: الرئيسية ================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 22px;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 28px 18px;
+        text-align: center;
+      }
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 12.5px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+
+    .hero-grid h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero-grid h1 span {
+      color: var(--primary);
+    }
+
+    .hero-grid p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .hero-cta-group { justify-content: center; }
+      .hero-grid h1 { font-size: 25px; }
+    }
+
+    /* كارت الكود التفاعلي في الواجهة */
+    .code-terminal {
+      background: #070b14;
+      border: 1px solid #1e293b;
+      border-radius: 18px;
+      padding: 16px;
+      color: #e2e8f0;
+      text-align: left;
+      direction: ltr;
+      font-family: monospace;
+      font-size: 12.5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .t-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .t-red { background: #ef4444; }
+    .t-yellow { background: #f59e0b; }
+    .t-green { background: #10b981; }
+
+    .code-line { margin-bottom: 5px; line-height: 1.5; }
+    .c-tag { color: #38bdf8; }
+    .c-attr { color: #a78bfa; }
+    .c-val { color: #34d399; }
+    .c-comment { color: #64748b; }
+
+    /* شريط الإحصائيات */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 720px) {
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .trust-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .trust-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .trust-box span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* خطوات العمل */
+    .section-title {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 780px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+
+    .step-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .step-num {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+    }
+
+    .step-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .step-card p { font-size: 13px; color: var(--text-muted); }
+
+    /* الأسئلة الشائعة */
+    .faq-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 20px;
+    }
+
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 14px 4px;
+      text-align: right;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 140px;
+      padding-bottom: 14px;
+    }
+
+    /* ================= الصفحة ٢: محاكي الموقع المباشر ================= */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .sim-controls {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 18px;
+    }
+
+    .sim-preview-frame {
+      background: #0b1120;
+      border: 2px solid var(--border-strong);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+
+    .sim-browser-bar {
+      background: #161f33;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sim-url {
+      background: rgba(0,0,0,0.35);
+      color: #94a3b8;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-family: monospace;
+      direction: ltr;
+    }
+
+    .sim-body {
+      padding: 26px 20px;
+      text-align: center;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .sim-mock-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .sim-mock-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .sim-mock-sub {
+      font-size: 13.5px;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+
+    .sim-mock-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+
+    .sim-mock-card {
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .sim-mock-btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 13.5px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ================= الصفحة ٣: نماذج الأعمال ================= */
+    .page-header { margin-bottom: 18px; }
+    .page-header h2 { font-size: 25px; font-weight: 900; }
+    .page-header p { color: var(--text-muted); font-size: 14px; }
+
+    .disclaimer-alert {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 13.5px;
+    }
+
+    .disclaimer-alert strong { color: var(--amber); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 16px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .demos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .demos-grid { grid-template-columns: 1fr; }
+    }
+
+    .demo-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .demo-banner {
+      padding: 24px 20px;
+      color: #fff;
+    }
+
+    .demo-banner.navy { background: linear-gradient(135deg, #0f172a, #1e3a8a); }
+    .demo-banner.dark { background: linear-gradient(135deg, #05191a, #065f46); }
+
+    .demo-tag {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .demo-banner h3 { font-size: 20px; font-weight: 900; }
+    .demo-content { padding: 20px; }
+    .demo-content p { color: var(--text-muted); font-size: 13.5px; margin-bottom: 16px; }
+
+    .demo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .demo-btns .btn { padding: 10px; font-size: 13px; }
+
+    /* ================= الصفحة ٤: العروض والأسعار ================= */
+    .spots-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .spots-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-elevated);
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 50px;
+    }
+
+    .pricing-wrapper {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-wrapper { grid-template-columns: 1fr; }
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .badge-offer {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .price-display { margin: 12px 0; }
+    .price-display .strike { text-decoration: line-through; color: var(--text-muted); font-size: 14.5px; display: block; }
+    .price-display .amount { font-size: 40px; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .price-display .amount small { font-size: 15px; color: var(--text-main); }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 16px 0 22px;
+    }
+
+    .check-list li {
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* ================= الصفحة ٥: اطلب موقعك والتواصل ================= */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 780px) {
+      .order-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-card, .direct-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+    }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus { border-color: var(--primary); }
+
+    .choice-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    .choice-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-pill.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .msg-preview-box {
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .phone-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 14px 0;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      direction: ltr;
+    }
+
+    /* نافذة المعاينة الحية (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 500;
+      padding: 14px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 980px;
+      height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-top {
+      padding: 10px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+    .frame-container {
+      flex: 1;
+      background: #020408;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .frame-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      transition: width 0.3s ease;
+      background: #fff;
+    }
+
+    .frame-container.mobile-mode iframe { width: 375px; max-width: 100%; border-inline: 2px solid var(--border-strong); }
+    .frame-container.tablet-mode iframe { width: 720px; max-width: 100%; border-inline: 2px solid var(--border-strong); }
+
+    /* إشعار النسخ */
+    .toast {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+      z-index: 600;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- الشريط العلوي -->
+    <header class="navbar">
+      <button class="brand" onclick="switchPage('home')">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <span>خالد ديجيتال</span>
+      </button>
+
+      <nav class="desktop-nav">
+        <button class="nav-item active" data-page="home" onclick="switchPage('home')">الرئيسية</button>
+        <button class="nav-item" data-page="simulator" onclick="switchPage('simulator')">جرّب موقعك ✨</button>
+        <button class="nav-item" data-page="demos" onclick="switchPage('demos')">نماذج الأعمال</button>
+        <button class="nav-item" data-page="pricing" onclick="switchPage('pricing')">العروض والأسعار</button>
+        <button class="nav-item" data-page="order" onclick="switchPage('order')">اطلب موقعك</button>
+      </nav>
+
+      <div class="nav-controls">
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️ نهاري</button>
+        <button class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;" onclick="switchPage('order')">احجز الآن ⚡</button>
+      </div>
+    </header>
+
+    <!-- ==================== الصفحة ١: الرئيسية ==================== -->
+    <main id="page-home" class="page-view active">
+      <section class="hero-grid">
+        <div>
+          <div class="live-badge">
+            <span class="dot"></span>
+            <span>متاح لاستقبال طلبات جديدة • تسليم في ٢٤ ساعة</span>
+          </div>
+          <h1>خلي شغلك ليه <span>موقع إلكتروني احترافي</span> يجمع عملاءك ومواعيدك في رابط واحد</h1>
+          <p>بصمملك موقع عصري وسريع يشتغل على الموبايل والكمبيوتر، يعرض خدماتك ومواعيدك بوضوح ويحوّل الزوار لحجوزات مباشرة على واتساب — بدون أي اشتراكات شهرية.</p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary" onclick="switchPage('simulator')">جرّب اسمك على موقع حي ✨</button>
+            <button class="btn btn-secondary" onclick="switchPage('demos')">شوف النماذج الجاهزة 👀</button>
+          </div>
+        </div>
+
+        <div class="code-terminal">
+          <div class="terminal-dots">
+            <span class="t-dot t-red"></span>
+            <span class="t-dot t-yellow"></span>
+            <span class="t-dot t-green"></span>
+          </div>
+          <div class="code-line"><span class="c-comment">// موقعك الخاص جاهز في ٢٤ ساعة</span></div>
+          <div class="code-line"><span class="c-tag">&lt;Website</span> <span class="c-attr">owner</span>=<span class="c-val">"أنت"</span><span class="c-tag">&gt;</span></div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-tag">&lt;Speed&gt;</span><span class="c-val">100% فائق السرعة</span><span class="c-tag">&lt;/Speed&gt;</span></div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-tag">&lt;Hosting&gt;</span><span class="c-val">مجاني مدى الحياة</span><span class="c-tag">&lt;/Hosting&gt;</span></div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-tag">&lt;WhatsApp</span> <span class="c-attr">direct</span>=<span class="c-val">"true"</span> <span class="c-tag">/&gt;</span></div>
+          <div class="code-line">&nbsp;&nbsp;<span class="c-tag">&lt;Offer&gt;</span><span class="c-val">100 EGP فقط</span><span class="c-tag">&lt;/Offer&gt;</span></div>
+          <div class="code-line"><span class="c-tag">&lt;/Website&gt;</span></div>
+        </div>
+      </section>
+
+      <div class="trust-grid">
+        <div class="trust-box">
+          <strong>٢٤ ساعة</strong>
+          <span>سرعة التنفيذ والتسليم</span>
+        </div>
+        <div class="trust-box">
+          <strong>٠ جنيه</strong>
+          <span>اشتراك شهري أو سنوي</span>
+        </div>
+        <div class="trust-box">
+          <strong>١٠٠٪</strong>
+          <span>متوافق مع كل الموبايلات</span>
+        </div>
+        <div class="trust-box">
+          <strong>الدفع بعد المعاينة</strong>
+          <span>تجرب موقعك قبل ما تدفع</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">إزاي بننفذ موقعك في ٤ خطوات بسيطة؟ ⚡</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">خطوة ١</span>
+          <h3>اختر الشكل والباقة</h3>
+          <p>حدد نوع موقعك والألوان اللي تناسب شغلك من صفحة الطلب أو المحاكي.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">خطوة ٢</span>
+          <h3>ابعت بياناتك على واتساب</h3>
+          <p>ابعت الاسم، المواعيد أو الخدمات، ورقم التواصل اللي هيستقبل الحجوزات.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">خطوة ٣</span>
+          <h3>معاينة حية خلال ٢٤ ساعة</h3>
+          <p>ببعتلك رابط موقعك شغال لايف تجربه على موبايلك وتطلب أي تعديل مجاناً.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">خطوة ٤</span>
+          <h3>الاستلام والدفع</h3>
+          <p>بعد ما تتأكد إن كل حاجة تمام، بتحوّل الحساب ويفضل موقعك شغال ٢٤/٧.</p>
+        </div>
+      </div>
+
+      <section class="faq-box">
+        <h2>أسئلة متكررة قبل ما تبدأ 💡</h2>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">هل هدفع أي مصاريف شهرية أو سنوية بعد استلام الموقع؟ <span>+</span></button>
+          <div class="faq-answer">لأ تماماً، بتدفع تكلفة التصميم مرة واحدة بس عند الاستلام، وبنرفعلك الموقع على استضافة سحابية سريعة ومجانية شغالة ٢٤ ساعة مدى الحياة.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">إزاي أضمن إن التصميم هيعجبني قبل ما أحوّل الفلوس؟ <span>+</span></button>
+          <div class="faq-answer">بننفذ الموقع ببياناتك وألوانك ونبعتلك الرابط المباشر تجربه بنفسك على موبايلك الأول، ومش بتحوّل الحساب غير لما تكون راضي عن النتيجة ١٠٠٪.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">لو حبيت أعدّل ميعاد أو سعر في الموقع مستقبلاً أعمل إيه؟ <span>+</span></button>
+          <div class="faq-answer">بتبعتلي التعديل على واتساب وبنحدّث بيانات موقعك في دقايق على نفس الرابط من غير ما يتغير.</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== الصفحة ٢: محاكي الموقع المباشر ==================== -->
+    <main id="page-simulator" class="page-view">
+      <div class="page-header">
+        <h2>جرّب شكل موقعك بنفسك دلوقتي ✨</h2>
+        <p>اكتب اسمك واختار ألوانك وشوف موقعك بيتغير لايف قدامك في ثواني</p>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-controls">
+          <div class="form-group">
+            <label>١. اكتب اسمك أو اسم مشروعك:</label>
+            <input type="text" id="simName" class="form-input" placeholder="مثال: مستر طارق السيوفي" oninput="updateSimulator()">
+          </div>
+
+          <div class="form-group">
+            <label>٢. الوصف أو التخصص:</label>
+            <input type="text" id="simSub" class="form-input" placeholder="مثال: خبير تدريس الكيمياء للثانوية العامة" oninput="updateSimulator()">
+          </div>
+
+          <div class="form-group">
+            <label>٣. نوع النشاط:</label>
+            <div class="choice-pills" id="simTypeGroup">
+              <button type="button" class="choice-pill selected" onclick="setSimType('teacher', this)">مدرس / سنتر</button>
+              <button type="button" class="choice-pill" onclick="setSimType('clinic', this)">عيادة / دكتور</button>
+              <button type="button" class="choice-pill" onclick="setSimType('store', this)">متجر / خدمات</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>٤. اختار ألوان الموقع:</label>
+            <div class="swatch-row">
+              <button type="button" class="swatch-btn active" onclick="setSimColor('emerald', this)"><span class="color-dot" style="background:#10b981;"></span> زمردي داكن</button>
+              <button type="button" class="swatch-btn" onclick="setSimColor('navy', this)"><span class="color-dot" style="background:#f59e0b;"></span> كحلي وذهبي</button>
+              <button type="button" class="swatch-btn" onclick="setSimColor('blue', this)"><span class="color-dot" style="background:#3b82f6;"></span> أزرق تقني</button>
+              <button type="button" class="swatch-btn" onclick="setSimColor('light', this)"><span class="color-dot" style="background:#ffffff; border:1px solid #999;"></span> نهاري أبيض</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="transferSimToOrder()">اعتمد الشكل ده واطلبه الآن 🚀</button>
+        </div>
+
+        <!-- شاشة المعاينة الحية -->
+        <div class="sim-preview-frame">
+          <div class="sim-browser-bar">
+            <div style="display:flex; gap:5px;">
+              <span class="t-dot t-red"></span>
+              <span class="t-dot t-yellow"></span>
+              <span class="t-dot t-green"></span>
+            </div>
+            <div class="sim-url">https://your-name.github.io</div>
+            <span style="font-size:11px; color:#10b981; font-weight:800;">● LIVE</span>
+          </div>
+
+          <div class="sim-body" id="simCanvas" style="background:#061417; color:#f8fafc;">
+            <span class="sim-mock-badge" id="simBadge" style="background:rgba(16,185,129,0.18); color:#10b981;">حجز مجموعات ٢٠٢٧ متاح الآن</span>
+            <h3 class="sim-mock-title" id="simTitleDisplay">مستر طارق السيوفي</h3>
+            <p class="sim-mock-sub" id="simSubDisplay">خبير تدريس الكيمياء للثانوية العامة</p>
+
+            <div class="sim-mock-cards" id="simCardsDisplay">
+              <div class="sim-mock-card" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);">
+                <strong>📅 مواعيد الأونلاين</strong><br>
+                <span style="opacity:0.8;">الأحد والأربعاء — ٨ مساءً</span>
+              </div>
+              <div class="sim-mock-card" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);">
+                <strong>🏫 مواعيد السناتر</strong><br>
+                <span style="opacity:0.8;">السبت والثلاثاء — ٤ عصراً</span>
+              </div>
+            </div>
+
+            <span class="sim-mock-btn" id="simBtnDisplay" style="background:#10b981; color:#041b11;">احجز مكانك على واتساب 💬</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== الصفحة ٣: نماذج الأعمال ==================== -->
+    <main id="page-demos" class="page-view">
+      <div class="page-header">
+        <h2>معرض النماذج التجريبية 👀</h2>
+        <p>عاين المواقع الحية بمقاس الموبايل أو التابلت أو الكمبيوتر قبل ما تطلب</p>
+      </div>
+
+      <div class="disclaimer-alert">
+        <span style="font-size:18px;">⚠️</span>
+        <div>
+          <strong>ملحوظة هامة للتوضيح:</strong> جميع الأسماء، المواعيد، الأسعار، وأرقام التواصل الموجودة داخل النماذج التجريبية بالأسفل هي <strong>بيانات وهمية لأغراض العرض والتجربة فقط</strong>، ويتم استبدالها بالكامل ببياناتك الحقيقية وهويتك الخاصة عند تنفيذ موقعك.
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterDemos('all', this)">جميع النماذج (٢)</button>
+        <button class="filter-btn" onclick="filterDemos('formal', this)">تصميم رسمي فاتح</button>
+        <button class="filter-btn" onclick="filterDemos('dark', this)">تصميم داكن عصري</button>
+      </div>
+
+      <div class="demos-grid">
+        <div class="demo-card" data-type="formal">
+          <div class="demo-banner navy">
+            <span class="demo-tag">نموذج #١ • بيانات وهمية للتجربة</span>
+            <h3>منصة مدرس رياضيات</h3>
+          </div>
+          <div class="demo-content">
+            <p>تصميم رسمي فخم باللون الكحلي والذهبي مع خلفية فاتحة مريحة، يعرض خطة الشرح، الإحصائيات، آراء الطلاب، وأزرار الحجز.</p>
+            <div class="demo-btns">
+              <button class="btn btn-primary" onclick="openPreview('https://khaled2010m8-code.github.io/mr-ahmed-math/', 'نموذج مدرس رياضيات')">معاينة تفاعلية 👁️</button>
+              <a href="https://khaled2010m8-code.github.io/mr-ahmed-math/" target="_blank" class="btn btn-secondary">فتح في تبويب ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-card" data-type="dark">
+          <div class="demo-banner dark">
+            <span class="demo-tag">نموذج #٢ • بيانات وهمية للتجربة</span>
+            <h3>منصة مدرس كيمياء</h3>
+          </div>
+          <div class="demo-content">
+            <p>تصميم عصري بالوضع الليلي (Dark Mode) يجمع جداول المواعيد، باقات الاشتراك، وروابط المنصات في صفحة واحدة سريعة.</p>
+            <div class="demo-btns">
+              <button class="btn btn-primary" onclick="openPreview('https://khaled2010m8-code.github.io/mr-tarek-chem/', 'نموذج مدرس كيمياء')">معاينة تفاعلية 👁️</button>
+              <a href="https://khaled2010m8-code.github.io/mr-tarek-chem/" target="_blank" class="btn btn-secondary">فتح في تبويب ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== الصفحة ٤: العروض والأسعار ==================== -->
+    <main id="page-pricing" class="page-view">
+      <div class="page-header">
+        <h2>العروض والباقات المتاحة 🔥</h2>
+        <p>اختر الباقة المناسبة ليك — الدفع مرة واحدة فقط عند الاستلام</p>
+      </div>
+
+      <div class="spots-banner">
+        <div class="spots-top">
+          <span>🔥 حالة عرض الانطلاق (١٠٠ جنيه):</span>
+          <span style="color:var(--primary);">متبقي ٣ أماكن من أصل ١٠</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="pricing-wrapper">
+        <div class="plan-card featured">
+          <div>
+            <span class="badge-offer">🔥 عرض الانطلاق — لأول ١٠ عملاء فقط</span>
+            <h3>باقة البداية الشاملة</h3>
+            <p style="color:var(--text-muted); font-size:13.5px;">مناسبة للمدرسين، العيادات، أصحاب المشاريع، والصفحات التعريفية.</p>
+            <div class="price-display">
+              <span class="strike">السعر الأساسي: ٢٥٠ جنيه</span>
+              <div class="amount">١٠٠ <small>جنيه فقط</small></div>
+            </div>
+            <ul class="check-list">
+              <li>تصميم موقع كامل باسمك وألوانك الخاصة</li>
+              <li>متجاوب ١٠٠٪ مع الموبايل والتابلت والكمبيوتر</li>
+              <li>ربط مباشر برقم واتساب برسالة حجز جاهزة</li>
+              <li>استضافة سحابية مجانية مدى الحياة (بدون اشتراك شهري)</li>
+              <li>تسليم خلال ٢٤ ساعة + تعديلات مجانية قبل الدفع</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="selectPackage('عرض الانطلاق (١٠٠ جنيه)')">احجز عرض الـ ١٠٠ جنيه الآن ⚡</button>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <span class="badge-offer" style="background:var(--accent-soft); color:var(--accent);">السعر الأساسي بعد العرض</span>
+            <h3>الباقة المتقدمة</h3>
+            <p style="color:var(--text-muted); font-size:13.5px;">تُطبق تلقائياً بعد اكتمال أول ١٠ عملاء في عرض الانطلاق.</p>
+            <div class="price-display">
+              <span class="strike" style="visibility:hidden;">-</span>
+              <div class="amount" style="color:var(--text-main);">٢٥٠ <small>جنيه فقط</small></div>
+            </div>
+            <ul class="check-list">
+              <li>جميع مميزات باقة البداية الشاملة</li>
+              <li>إضافة أقسام تفاعلية (أسئلة شائعة + تبديل مواعيد)</li>
+              <li>إضافة زرار تبديل بين الوضع الليلي والنهاري</li>
+              <li>دعم فني وتعديلات مجانية لمدة أسبوع بعد التسليم</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary" style="width:100%;" onclick="selectPackage('الباقة المتقدمة (٢٥٠ جنيه)')">اطلب الباقة المتقدمة</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== الصفحة ٥: اطلب موقعك والتواصل ==================== -->
+    <main id="page-order" class="page-view">
+      <div class="page-header">
+        <h2>جهّز طلب موقعك في ثواني 📩</h2>
+        <p>اختياراتك بتتجمع تلقائياً في رسالة منظمة وتتبعت على واتساب بضغطة واحدة</p>
+      </div>
+
+      <div class="order-grid">
+        <div class="form-card">
+          <div class="form-group">
+            <label>١. الاسم أو اسم النشاط / المادة:</label>
+            <input type="text" id="clientName" class="form-input" placeholder="مثال: مستر أحمد محمود - فيزياء" oninput="updateOrderPreview()">
+          </div>
+
+          <div class="form-group">
+            <label>٢. نوع الموقع المطلوب:</label>
+            <div class="choice-pills" id="typeChoices">
+              <button type="button" class="choice-pill selected" onclick="selectPill('typeChoices', this)">موقع مدرس / سنتر</button>
+              <button type="button" class="choice-pill" onclick="selectPill('typeChoices', this)">عيادة / دكتور</button>
+              <button type="button" class="choice-pill" onclick="selectPill('typeChoices', this)">صفحة تعريفية شخصية</button>
+              <button type="button" class="choice-pill" onclick="selectPill('typeChoices', this)">صفحة خدمات / متجر</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>٣. شكل التصميم والألوان:</label>
+            <div class="choice-pills" id="styleChoices">
+              <button type="button" class="choice-pill selected" onclick="selectPill('styleChoices', this)">زمردي داكن عصري</button>
+              <button type="button" class="choice-pill" onclick="selectPill('styleChoices', this)">كحلي وذهبي رسمي</button>
+              <button type="button" class="choice-pill" onclick="selectPill('styleChoices', this)">نهاري أبيض نضيف</button>
+              <button type="button" class="choice-pill" onclick="selectPill('styleChoices', this)">تبديل بين الوضعين</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>٤. الباقة المختارة:</label>
+            <input type="text" id="selectedPlan" class="form-input" value="عرض الانطلاق (١٠٠ جنيه)" readonly>
+          </div>
+
+          <div class="form-group">
+            <label>٥. ملاحظات إضافية (اختياري):</label>
+            <input type="text" id="clientNotes" class="form-input" placeholder="مثال: عايز أضيف رابط قناة اليوتيوب وجدول مواعيد" oninput="updateOrderPreview()">
+          </div>
+
+          <label style="display:block; font-size:12.5px; font-weight:800; margin-bottom:6px; color:var(--primary);">معاينة الرسالة اللي هتتبعت:</label>
+          <div class="msg-preview-box" id="orderMsgPreview"></div>
+
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="submitOrderWhatsApp()">إرسال الطلب على واتساب الآن 🚀</button>
+        </div>
+
+        <div class="direct-card">
+          <h3>💬 تواصل مباشر عبر واتساب</h3>
+          <p style="color:var(--text-muted); font-size:13.5px; margin-top:6px;">تقدر تبدأ المحادثة مباشرة أو تنسخ الرقم وتبعتلنا في أي وقت:</p>
+          
+          <div class="phone-box">01034003581</div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="openWhatsApp('السلام عليكم، عايز موقعي')">فتح محادثة واتساب مباشرة</button>
+            <button type="button" class="btn btn-secondary" style="width:100%;" onclick="copyNumber()">نسخ رقم الواتساب 📋</button>
+          </div>
+
+          <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); line-height:1.8;">
+            ⏱️ <strong>متوسط وقت الرد:</strong> خلال دقائق.<br>
+            🚀 <strong>مدة التسليم:</strong> ٢٤ ساعة فقط.<br>
+            ✅ <strong>الضمان:</strong> معاينة موقعك لايف قبل الدفع.
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- شريط التنقل السفلي للموبايل -->
+  <nav class="mobile-dock">
+    <button class="nav-item active" data-page="home" onclick="switchPage('home')">🏠<span>الرئيسية</span></button>
+    <button class="nav-item" data-page="simulator" onclick="switchPage('simulator')">✨<span>جرّب موقعك</span></button>
+    <button class="nav-item" data-page="demos" onclick="switchPage('demos')">👀<span>النماذج</span></button>
+    <button class="nav-item" data-page="pricing" onclick="switchPage('pricing')">🔥<span>العروض</span></button>
+    <button class="nav-item" data-page="order" onclick="switchPage('order')">📩<span>اطلب موقعك</span></button>
+  </nav>
+
+  <!-- نافذة المعاينة الحية للمواقع -->
+  <div class="modal-overlay" id="previewModal" onclick="if(event.target === this) closePreview()">
+    <div class="modal-box">
+      <div class="modal-top">
+        <strong id="previewTitle" style="font-size:13.5px;">معاينة الموقع</strong>
+        <div class="modal-controls">
+          <button class="icon-btn" onclick="setFrameMode('mobile')">📱 موبايل</button>
+          <button class="icon-btn" onclick="setFrameMode('tablet')">📟 تابلت</button>
+          <button class="icon-btn" onclick="setFrameMode('desktop')">💻 كمبيوتر</button>
+          <button class="btn btn-primary" style="padding:7px 12px; font-size:12px;" onclick="orderFromPreview()">اطلب زي ده ⚡</button>
+          <button class="icon-btn" style="background:#ef4444; color:#fff; border-color:#ef4444;" onclick="closePreview()">✕</button>
+        </div>
+      </div>
+      <div class="frame-container" id="frameContainer">
+        <iframe id="previewFrame" src=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار النسخ -->
+  <div class="toast" id="toastMsg">تم نسخ الرقم: 01034003581 ✓</div>
+
+  <script>
+    let currentPreviewName = '';
+    let simCurrentType = 'teacher';
+    let simCurrentColor = 'emerald';
+
+    // التنقل بين الصفحات مع دعم الروابط المباشرة
+    function switchPage(pageId) {
+      const target = document.getElementById('page-' + pageId);
+      if (!target) return;
+
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+      });
+
+      history.replaceState(null, '', '#' + pageId);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // قراءة الهاش عند فتح الرابط
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['home', 'simulator', 'demos', 'pricing', 'order'].includes(hash)) {
+        switchPage(hash);
+      }
+      updateOrderPreview();
+    });
+
+    // تبديل الوضع الليلي والنهاري
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('khaled-theme', next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️ نهاري' : '🌙 ليلي';
+    }
+
+    const savedTheme = localStorage.getItem('khaled-theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('themeBtn').textContent = savedTheme === 'dark' ? '☀️ نهاري' : '🌙 ليلي';
+
+    // ================= منطق محاكي الموقع المباشر =================
+    const simPresets = {
+      teacher: {
+        defaultName: 'مستر طارق السيوفي',
+        defaultSub: 'خبير تدريس الكيمياء للثانوية العامة',
+        badge: 'حجز مجموعات ٢٠٢٧ متاح الآن',
+        card1Title: '📅 مواعيد الأونلاين',
+        card1Desc: 'الأحد والأربعاء — ٨ مساءً',
+        card2Title: '🏫 مواعيد السناتر',
+        card2Desc: 'السبت والثلاثاء — ٤ عصراً',
+        btnText: 'احجز مكانك على واتساب 💬'
+      },
+      clinic: {
+        defaultName: 'د. كريم المنشاوي',
+        defaultSub: 'استشاري طب وجراحة الأسنان وتجميل الابتسامة',
+        badge: 'احجز كشفك أونلاين بدون انتظار',
+        card1Title: '📍 فرع مدينة نصر',
+        card1Desc: 'يومياً من ٤ عصراً لـ ١٠ مساءً',
+        card2Title: '🦷 خدمات العيادة',
+        card2Desc: 'زراعة • تقويم • تبييض بالليزر',
+        btnText: 'احجز موعد الكشف واتساب 💬'
+      },
+      store: {
+        defaultName: 'متجر فيرتكس ستور',
+        defaultSub: 'أحدث الملابس الشبابية والأحذية الرياضية بأعلى خامة',
+        badge: 'شحن سريع لجميع المحافظات 🚚',
+        card1Title: '🔥 عروض الأسبوع',
+        card1Desc: 'خصم ٢٠٪ على الكولكشن الجديد',
+        card2Title: '🔄 الاستبدال والاسترجاع',
+        card2Desc: 'معاينة الأوردر بالكامل قبل الدفع',
+        btnText: 'اطلب أوردرك على واتساب 🛍️'
+      }
+    };
+
+    const simThemes = {
+      emerald: { bg: '#061417', text: '#f8fafc', primary: '#10b981', btnText: '#041b11', badgeBg: 'rgba(16,185,129,0.18)', cardBg: 'rgba(255,255,255,0.06)', cardBorder: 'rgba(255,255,255,0.1)' },
+      navy: { bg: '#0f172a', text: '#f8fafc', primary: '#f59e0b', btnText: '#0f172a', badgeBg: 'rgba(245,158,11,0.18)', cardBg: 'rgba(255,255,255,0.06)', cardBorder: 'rgba(255,255,255,0.12)' },
+      blue: { bg: '#081226', text: '#f8fafc', primary: '#3b82f6', btnText: '#ffffff', badgeBg: 'rgba(59,130,246,0.2)', cardBg: 'rgba(255,255,255,0.06)', cardBorder: 'rgba(255,255,255,0.1)' },
+      light: { bg: '#f8fafc', text: '#0f172a', primary: '#059669', btnText: '#ffffff', badgeBg: 'rgba(5,150,105,0.12)', cardBg: '#ffffff', cardBorder: '#e2e8f0' }
+    };
+
+    function setSimType(type, btn) {
+      simCurrentType = type;
+      document.querySelectorAll('#simTypeGroup .choice-pill').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateSimulator();
+    }
+
+    function setSimColor(colorKey, btn) {
+      simCurrentColor = colorKey;
+      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const preset = simPresets[simCurrentType];
+      const theme = simThemes[simCurrentColor];
+
+      const nameVal = document.getElementById('simName').value.trim() || preset.defaultName;
+      const subVal = document.getElementById('simSub').value.trim() || preset.defaultSub;
+
+      const canvas = document.getElementById('simCanvas');
+      canvas.style.background = theme.bg;
+      canvas.style.color = theme.text;
+
+      const badge = document.getElementById('simBadge');
+      badge.textContent = preset.badge;
+      badge.style.background = theme.badgeBg;
+      badge.style.color = theme.primary;
+
+      document.getElementById('simTitleDisplay').textContent = nameVal;
+      document.getElementById('simSubDisplay').textContent = subVal;
+
+      document.getElementById('simCardsDisplay').innerHTML = `
+        <div class="sim-mock-card" style="background:${theme.cardBg}; border:1px solid ${theme.cardBorder};">
+          <strong>${preset.card1Title}</strong><br>
+          <span style="opacity:0.85;">${preset.card1Desc}</span>
+        </div>
+        <div class="sim-mock-card" style="background:${theme.cardBg}; border:1px solid ${theme.cardBorder};">
+          <strong>${preset.card2Title}</strong><br>
+          <span style="opacity:0.85;">${preset.card2Desc}</span>
+        </div>
+      `;
+
+      const mockBtn = document.getElementById('simBtnDisplay');
+      mockBtn.textContent = preset.btnText;
+      mockBtn.style.background = theme.primary;
+      mockBtn.style.color = theme.btnText;
+    }
+
+    function transferSimToOrder() {
+      const nameVal = document.getElementById('simName').value.trim();
+      if (nameVal) {
+        document.getElementById('clientName').value = nameVal;
+      }
+
+      const typeMap = { teacher: 'موقع مدرس / سنتر', clinic: 'عيادة / دكتور', store: 'صفحة خدمات / متجر' };
+      const colorMap = { emerald: 'زمردي داكن عصري', navy: 'كحلي وذهبي رسمي', blue: 'زمردي داكن عصري', light: 'نهاري أبيض نضيف' };
+
+      document.querySelectorAll('#typeChoices .choice-pill').forEach(p => {
+        p.classList.toggle('selected', p.textContent === typeMap[simCurrentType]);
+      });
+
+      document.querySelectorAll('#styleChoices .choice-pill').forEach(p => {
+        p.classList.toggle('selected', p.textContent === colorMap[simCurrentColor]);
+      });
+
+      updateOrderPreview();
+      switchPage('order');
+    }
+
+    // ================= النماذج والمعاينة الحية =================
+    function filterDemos(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.demo-card').forEach(card => {
+        card.style.display = (type === 'all' || card.getAttribute('data-type') === type) ? 'flex' : 'none';
+      });
+    }
+
+    function openPreview(url, title) {
+      currentPreviewName = title;
+      document.getElementById('previewTitle').textContent = title + ' (بيانات وهمية)';
+      document.getElementById('previewFrame').src = url;
+      document.getElementById('frameContainer').className = 'frame-container';
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function closePreview() {
+      document.getElementById('previewModal').classList.remove('open');
+      document.getElementById('previewFrame').src = '';
+    }
+
+    function setFrameMode(mode) {
+      const container = document.getElementById('frameContainer');
+      container.className = 'frame-container';
+      if (mode === 'mobile') container.classList.add('mobile-mode');
+      if (mode === 'tablet') container.classList.add('tablet-mode');
+    }
+
+    function orderFromPreview() {
+      closePreview();
+      document.getElementById('clientNotes').value = 'عايز تصميم قريب من ' + currentPreviewName;
+      updateOrderPreview();
+      switchPage('order');
+    }
+
+    // ================= الأسئلة الشائعة =================
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+      btn.querySelector('span').textContent = item.classList.contains('open') ? '−' : '+';
+    }
+
+    // ================= نموذج الطلب وواتساب =================
+    function selectPackage(planName) {
+      document.getElementById('selectedPlan').value = planName;
+      updateOrderPreview();
+      switchPage('order');
+    }
+
+    function selectPill(groupId, btn) {
+      document.querySelectorAll('#' + groupId + ' .choice-pill').forEach(p => p.classList.remove('selected'));
+      btn.classList.add('selected');
+      updateOrderPreview();
+    }
+
+    function buildOrderMessage() {
+      const name = document.getElementById('clientName').value.trim() || 'غير محدد';
+      const siteType = document.querySelector('#typeChoices .choice-pill.selected').textContent;
+      const siteStyle = document.querySelector('#styleChoices .choice-pill.selected').textContent;
+      const plan = document.getElementById('selectedPlan').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+
+      let msg = `السلام عليكم، عايز أطلب موقع إلكتروني:\n• الاسم / النشاط: ${name}\n• نوع الموقع: ${siteType}\n• التصميم والألوان: ${siteStyle}\n• الباقة: ${plan}`;
+      if (notes) msg += `\n• ملاحظات إضافية: ${notes}`;
+      return msg;
+    }
+
+    function updateOrderPreview() {
+      const box = document.getElementById('orderMsgPreview');
+      if (box) box.textContent = buildOrderMessage();
+    }
+
+    function submitOrderWhatsApp() {
+      openWhatsApp(buildOrderMessage());
+    }
+
+    function openWhatsApp(text) {
+      const phone = '201034003581';
+      const encoded = encodeURIComponent(text);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+      if (isMobile) {
+        let appOpened = false;
+        const onHide = () => { appOpened = true; };
+        window.addEventListener('blur', onHide, { once: true });
+        document.addEventListener('visibilitychange', onHide, { once: true });
+
+        window.location.href = `whatsapp://send?phone=${phone}&text=${encoded}`;
+
+        setTimeout(() => {
+          if (!appOpened) {
+            window.location.href = `https://wa.me/${phone}?text=${encoded}`;
+          }
+        }, 1500);
+      } else {
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+      }
+    }
+
+    function copyNumber() {
+      navigator.clipboard.writeText('01034003581');
+      const toast = document.getElementById('toastMsg');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+  </script>
+</body>
+</html>
